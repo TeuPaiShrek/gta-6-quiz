@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz GTA 6</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#1a0b3b;--bg2:#ff3d81;--bg3:#ff9a3c;--cyan:#27f0e0;--pink:#ff3d81;--card:rgba(20,8,48,.82);--text:#fff;--ok:#27f0a0;--bad:#ff4057;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0c0420}}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;font-family:'Rubik',system-ui,sans-serif;color:var(--text);background:linear-gradient(var(--bg1) 0%,#5b1a7a 45%,var(--bg2) 72%,var(--bg3) 100%);background-attachment:fixed;overflow-x:hidden}
+.sun{position:fixed;left:50%;bottom:22%;width:240px;height:240px;margin-left:-120px;border-radius:50%;background:linear-gradient(#ffe56b,#ff5e9c);animation:pulse 4s ease-in-out infinite;z-index:0;-webkit-mask:repeating-linear-gradient(#000 0 14px,transparent 14px 18px);mask:repeating-linear-gradient(#000 0 14px,transparent 14px 18px)}
+@keyframes pulse{50%{transform:scale(1.07);filter:brightness(1.15)}}
+.floor{position:fixed;left:-50%;right:-50%;bottom:0;height:24%;background:#12062b;z-index:0;overflow:hidden;perspective:200px}
+.floor i{position:absolute;inset:-100% 0 0;background-image:linear-gradient(var(--cyan) 2px,transparent 2px),linear-gradient(90deg,var(--cyan) 2px,transparent 2px);background-size:60px 60px;transform:rotateX(60deg);transform-origin:top;animation:grid 1s linear infinite;opacity:.6}
+@keyframes grid{to{background-position:0 60px}}
+.car{position:fixed;bottom:15%;font-size:44px;z-index:1;animation:drive 9s linear infinite;filter:drop-shadow(0 0 10px var(--cyan))}
+@keyframes drive{from{left:-80px}to{left:105%}}
+main{position:relative;z-index:2;max-width:620px;margin:0 auto;padding:18px 16px 60px}
+h1{font-family:'Bungee',sans-serif;font-size:clamp(46px,16vw,84px);line-height:1;text-align:center;margin:8px 0 0;background:linear-gradient(#fff,#ff9fd0 60%,#ff3d81);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #ff3d81);animation:drop .9s cubic-bezier(.2,1.5,.4,1)}
+@keyframes drop{from{transform:translateY(-120px) scale(1.4);opacity:0}}
+.sub{text-align:center;margin:4px 0 18px;color:var(--cyan);font-weight:600}
+.panel{background:var(--card);border:2px solid var(--cyan);border-radius:18px;padding:18px;box-shadow:0 0 24px rgba(39,240,224,.4);backdrop-filter:blur(6px)}
+.screen{display:none}.screen.on{display:block;animation:in .4s ease-out}
+@keyframes in{from{transform:translateY(30px) scale(.97);opacity:0}}
+button{font-family:'Rubik',sans-serif;font-size:17px;font-weight:600;color:#fff;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.4);border-radius:12px;padding:14px 16px;cursor:pointer;width:100%;text-align:left;transition:transform .15s,background .15s,border-color .15s}
+button:hover:not(:disabled){background:rgba(255,61,129,.35);border-color:var(--pink);transform:translateX(6px)}
+button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.cats,.opts{display:grid;gap:10px;margin-top:12px}
+.cat{display:flex;gap:12px;align-items:center;font-size:19px}
+.cat i{font-style:normal;font-size:28px}
+.big{background:linear-gradient(90deg,#ff3d81,#ff9a3c);border:none;text-align:center;margin-top:14px;font-family:'Bungee',sans-serif;font-size:18px}
+.big:hover:not(:disabled){transform:scale(1.03)!important;background:linear-gradient(90deg,#ff3d81,#ff9a3c)!important}
+.hud{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:600}
+.stars{font-size:22px;letter-spacing:3px}
+.star{color:#444;transition:.3s}.star.on{color:#4aa8ff;text-shadow:0 0 10px #4aa8ff;animation:flash .5s 4}
+@keyframes flash{50%{color:#ff4057;text-shadow:0 0 14px #ff4057}}
+.bar{height:10px;background:rgba(255,255,255,.15);border-radius:6px;overflow:hidden;margin-bottom:16px}
+.bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));transition:width .5s}
+.q{font-size:22px;font-weight:600;line-height:1.3;margin:4px 0 6px;min-height:58px}
+.opts button.right{background:rgba(39,240,160,.35);border-color:var(--ok);animation:pop .5s}
+.opts button.wrong{background:rgba(255,64,87,.4);border-color:var(--bad);animation:shake .45s}
+.opts button:disabled{cursor:default}.opts button:disabled:not(.right):not(.wrong){opacity:.45}
+@keyframes pop{40%{transform:scale(1.04)}}
+@keyframes shake{20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.fact{display:none;margin-top:14px;padding:12px;border-left:4px solid var(--cyan);background:rgba(39,240,224,.12);border-radius:0 10px 10px 0}
+.fact.on{display:block;animation:in .3s}
+.result{text-align:center}
+.score{font-family:'Bungee',sans-serif;font-size:64px;color:var(--cyan);text-shadow:0 0 18px var(--cyan);animation:drop .7s}
+.rank{font-family:'Bungee',sans-serif;font-size:26px;margin:6px 0;color:#ffd84a}
+.dot{position:fixed;width:10px;height:10px;border-radius:2px;pointer-events:none;z-index:6;animation:fly 1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+.flt{position:fixed;font-family:'Bungee',sans-serif;color:#ffd84a;text-shadow:0 0 8px #000;pointer-events:none;z-index:7;animation:up 1s ease-out forwards}
+@keyframes up{to{transform:translateY(-70px);opacity:0}}
+.busted{font-family:'Bungee',sans-serif;color:var(--bad);animation:shake .6s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sun"></div>
+<div class="floor"><i></i></div>
+<div class="car">🏎️</div>
+<main>
+<h1>GTA VI</h1>
+<p class="sub">Quiz de Vice City: quanto você sabe sobre o jogo?</p>
+
+<section class="screen on panel" id="home">
+  <div>Escolha um tema. Cada erro sobe seu nível de procurado. Com 3 estrelas, você é preso!</div>
+  <div class="cats" id="cats"></div>
+</section>
+
+<section class="screen panel" id="game">
+  <div class="hud"><span id="prog"></span><span class="stars" id="stars"></span><span id="pts"></span></div>
+  <div class="bar"><b id="bar"></b></div>
+  <div class="q" id="q"></div>
+  <div class="opts" id="opts"></div>
+  <div class="fact" id="fact"></div>
+  <button class="big" id="next" style="display:none">Próxima</button>
+</section>
+
+<section class="screen panel result" id="end">
+  <div class="score" id="final"></div>
+  <div class="rank" id="rank"></div>
+  <div id="msg"></div>
+  <button class="big" id="again">Jogar de novo</button>
+  <button class="big" id="menu" style="background:rgba(255,255,255,.15)">Escolher outro tema</button>
+</section>
+</main>
+
+<script>
+const DATA={
+ "Lançamento":{icon:"🚀",q:[
+  ["Qual é a data oficial de lançamento de GTA VI?","19 de novembro de 2026",["26 de maio de 2026","19 de novembro de 2026","1 de janeiro de 2027","15 de outubro de 2026"],"O jogo foi adiado de maio para novembro de 2026."],
+  ["Em quais consoles GTA VI saiu primeiro?","PS5 e Xbox Series X|S",["PS4 e Xbox One","PS5 e Xbox Series X|S","Só PS5","Nintendo Switch"],"Não há versão para PC com data confirmada."],
+  ["Qual empresa desenvolve a série GTA?","Rockstar Games",["Ubisoft","Rockstar Games","EA","Activision"],"A Rockstar também criou Red Dead Redemption."],
+  ["Em que ano saiu GTA V, o jogo anterior da série principal?","2013",["2008","2010","2013","2015"],"Foram cerca de 13 anos de espera até GTA VI."],
+  ["Existe data oficial de GTA VI para PC?","Não",["Sim, no lançamento","Sim, em 2027","Não","Só na Steam"],"Até agora a Rockstar não confirmou uma versão para PC."]]},
+ "Personagens e mapa":{icon:"🌴",q:[
+  ["Quem são os protagonistas de GTA VI?","Jason e Lucia",["Jason e Lucia","CJ e Ryder","Niko e Roman","Trevor e Franklin"],"Pela primeira vez em muito tempo, há uma dupla central."],
+  ["Qual o sobrenome da Lucia?","Caminos",["Duval","Caminos","Johnson","Bellic"],"Lucia Caminos já aprendeu a lutar na infância."],
+  ["Qual o sobrenome do Jason?","Duval",["Duval","Caminos","Vercetti","Martinez"],"Jason Duval é o outro protagonista jogável."],
+  ["Como se chama o estado fictício onde o jogo se passa?","Leonida",["San Andreas","Leonida","Liberty","Vice State"],"Leonida é inspirado na Flórida."],
+  ["Qual cidade clássica retorna em GTA VI?","Vice City",["Liberty City","Los Santos","Vice City","San Fierro"],"Vice City apareceu pela primeira vez em 2002."],
+  ["Qual destes é um lugar do mapa de GTA VI?","Leonida Keys",["Blaine County","Leonida Keys","Red Rock","Bayside Hills"],"Mount Kalaga e Grassrivers também fazem parte."]]},
+ "Série GTA":{icon:"🎮",q:[
+  ["Qual cidade é o cenário de GTA V?","Los Santos",["Los Santos","Liberty City","San Andreas","Vice City"],"Los Santos é inspirada em Los Angeles."],
+  ["Qual o protagonista de GTA San Andreas?","CJ",["Tommy Vercetti","CJ","Claude","Niko Bellic"],"Carl Johnson volta para casa em Grove Street."],
+  ["Qual cidade inspirou Liberty City?","Nova York",["Chicago","Nova York","Miami","Boston"],"Liberty City aparece em vários jogos, como GTA IV."],
+  ["Em qual década se passa GTA: Vice City (2002)?","Anos 80",["Anos 60","Anos 70","Anos 80","Anos 90"],"O jogo é cheio de neon, música e cores dos anos 80."],
+  ["Quem protagoniza GTA IV?","Niko Bellic",["Niko Bellic","Michael De Santa","Trevor","Tommy Vercetti"],"Niko chega a Liberty City atrás do sonho americano."],
+  ["Quantos protagonistas jogáveis tem GTA V?","3",["1","2","3","4"],"Michael, Franklin e Trevor."]]}
+};
+const $=id=>document.getElementById(id);
+let cat,qs,i,score,heat,locked;
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+Object.keys(DATA).forEach(k=>{const b=document.createElement('button');b.className='cat';b.innerHTML=`<i>${DATA[k].icon}</i><span>${k}</span>`;b.onclick=()=>start(k);$('cats').appendChild(b)});
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on')}
+function start(k){cat=k;qs=shuffle(DATA[k].q);i=0;score=0;heat=0;show('game');render()}
+function stars(){$('stars').innerHTML=[0,1,2].map(n=>`<span class="star ${n<heat?'on':''}">★</span>`).join('')}
+function render(){
+ locked=false;const [t,a,o]=qs[i];
+ $('prog').textContent=`${i+1}/${qs.length}`;$('pts').textContent=`${score} pts`;
+ $('bar').style.width=(i/qs.length*100)+'%';stars();
+ $('q').textContent=t;$('fact').className='fact';$('next').style.display='none';$('opts').innerHTML='';
+ shuffle(o).forEach(x=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>pick(b,x===a,a);$('opts').appendChild(b)});
+}
+function pick(btn,ok,a){
+ if(locked)return;locked=true;
+ [...$('opts').children].forEach(b=>{b.disabled=true;if(b.textContent===a)b.classList.add('right')});
+ const r=btn.getBoundingClientRect();
+ if(ok){score+=10;$('pts').textContent=`${score} pts`;burst(r.left+r.width/2,r.top+r.height/2);flt('+$10',r.left+16,r.top)}
+ else{btn.classList.add('wrong');heat++;stars()}
+ $('fact').textContent=qs[i][3];$('fact').className='fact on';
+ $('bar').style.width=((i+1)/qs.length*100)+'%';
+ $('next').textContent=(heat>=3||i===qs.length-1)?'Ver resultado':'Próxima';$('next').style.display='block';
+}
+$('next').onclick=()=>{if(heat>=3||i>=qs.length-1)return finish();i++;render()};
+function finish(){
+ show('end');const max=qs.length*10,p=score/max;
+ $('final').textContent=score+'/'+max;
+ const busted=heat>=3;
+ const [rk,m]=busted?['PRESO!','Você chegou a 3 estrelas. Tente de novo!']:
+  p===1?['Rei de Vice City','Perfeito! A polícia nem chegou perto.']:
+  p>=.7?['Chefe do crime','Você manda muito bem em Leonida!']:
+  ['Novato na cidade','Jogue de novo e suba de nível.'];
+ $('rank').textContent=rk;$('rank').className='rank'+(busted?' busted':'');$('msg').textContent=m;
+ if(!busted&&p>=.7)for(let n=0;n<5;n++)setTimeout(()=>burst(innerWidth*Math.random(),innerHeight*.35),n*180);
+}
+$('again').onclick=()=>start(cat);$('menu').onclick=()=>show('home');
+function burst(x,y){const c=['#ff3d81','#27f0e0','#ffd84a','#fff'];for(let n=0;n<22;n++){const d=document.createElement('div');d.className='dot';d.style.left=x+'px';d.style.top=y+'px';d.style.background=c[n%4];const a=Math.random()*6.28,s=60+Math.random()*110;d.style.setProperty('--x',Math.cos(a)*s+'px');d.style.setProperty('--y',Math.sin(a)*s+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}}
+function flt(t,x,y){const d=document.createElement('div');d.className='flt';d.textContent=t;d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
+</script>
+</body>
+</html>
